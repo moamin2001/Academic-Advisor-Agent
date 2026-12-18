@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>UniGuide | عرض المشروع</title>
+<style>body{background:#0d3734;color:white;font:18px/1.65 Arial;margin:3vh auto;width:94%;text-align:center}img{display:block;max-width:100%;max-height:68vh;margin:auto;border-radius:14px}button{padding:9px 24px;border:0;border-radius:18px;background:#abecd4;color:#143d38;font:bold 16px Arial;cursor:pointer}p{max-width:900px;margin:12px auto}b{margin:18px}</style>
+<strong>UniGuide &nbsp; | &nbsp; عرض المعاينة دون نموذج لغوي</strong>
+<p id="label"></p><img id="shot" alt="واجهة التطبيق"><br>
+<button onclick="move(-1)">السابق</button><b id="num"></b><button onclick="move(1)">التالي</button>
+<script>
+const slides=[
+"عند رفع دليل الطالب يقرأ التطبيق النص والجداول، ويحوّل كل مقطع إلى متجه TF-IDF مع الاحتفاظ باسم الملف وعنوان القسم.",
+"عند السؤال عن الحضور، ترتّب أداة البحث المقاطع حسب تشابه جيب التمام. تعرض المعاينة نص الدليل. في وضع LLM يختار النموذج الأداة ويستقبل المقاطع ويصوغ الإجابة مع رقم المصدر.",
+"عند طلب حساب المعدل تستقبل الأداة النقاط والساعات. الناتج هنا 3.35. في وضع LLM يعيد التطبيق النتيجة إلى النموذج مع معرّف استدعاء الأداة قبل صياغة الرد.",
+"يتذكر التطبيق اسم سارة وسنتها الدراسية من الرسائل السابقة. يرسل وضع LLM سجل المحادثة مع الطلب. لبدء جلسة فارغة اضغط New Conversation."
+];let i=0;function move(d){i=(i+d+4)%4;document.getElementById('label').textContent=slides[i];document.getElementById('shot').src='screenshots/'+(i+1)+'.png';document.getElementById('num').textContent=(i+1)+' / 4'}move(0)
+</script></html>
